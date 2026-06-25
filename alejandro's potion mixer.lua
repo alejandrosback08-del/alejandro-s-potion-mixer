@@ -36,19 +36,26 @@ local function LoadPreset()
 
     API.printlua("[INFO] Loading last bank preset...", 1)
 
-    Interact:NPC("Banker", "Load Last Preset from")
+    if Interact:NPC("Banker", "Load Last Preset from") then
+        -- ok
+    elseif Interact:Object("Bank chest", "Load Last Preset from") then
+        -- ok
+    elseif Interact:Object("Bank booth", "Load Last Preset from") then
+        -- ok
+    else
+        API.printlua("[ERROR] No supported bank nearby.", 1)
+        return false
+    end
 
     UTILS.SleepUntil(function()
         return Inventory:IsFull()
     end, 3, "load preset")
 
     if not Inventory:IsFull() then
-        API.printlua("[ERROR] Preset is incomplete. Out of ingredients. Stopping script.", 1)
+        API.printlua("[ERROR] Preset is incomplete.", 1)
         API.Write_LoopyLoop(false)
         return false
     end
-
-    API.printlua("[INFO] Preset loaded successfully.", 1)
 
     return true
 end
